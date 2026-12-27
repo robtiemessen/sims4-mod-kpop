@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="K-pop Mods, unofficial, for The Sims 4">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1650"/><stop offset="1" stop-color="#8a2a78"/></linearGradient>
+    <radialGradient id="orb" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff4fb"/><stop offset=".55" stop-color="#ff9fcd"/><stop offset="1" stop-color="#e2529d"/></radialGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ff9fcd" stop-opacity=".55"/><stop offset="1" stop-color="#ff9fcd" stop-opacity="0"/></radialGradient>
+    <clipPath id="card"><rect width="1280" height="400" rx="36"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1280" height="400" fill="url(#bg)"/>
+    <circle cx="250" cy="165" r="210" fill="url(#glow)"/>
+    <g transform="rotate(14 250 200)">
+      <rect x="226" y="236" width="48" height="140" rx="16" fill="#f6eefc"/>
+      <rect x="226" y="296" width="48" height="12" fill="#b79be0"/>
+      <circle cx="250" cy="272" r="8" fill="#e2529d"/>
+      <path d="M204,232 h92 l-12,24 h-68 Z" fill="#b79be0"/>
+      <circle cx="250" cy="150" r="92" fill="url(#orb)"/>
+      <path d="M250,204 C196,168 192,128 218,116 C234,109 246,120 250,132 C254,120 266,109 282,116 C308,128 304,168 250,204 Z" fill="#fff"/>
+      <path d="M190,118 Q202,88 230,78" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+    </g>
+    <g fill="#ffe08a">
+      <path d="M96,96 q4,24 24,28 q-20,4 -24,28 q-4,-24 -24,-28 q20,-4 24,-28 Z"/>
+      <path d="M408,60 q3,18 18,21 q-15,3 -18,21 q-3,-18 -18,-21 q15,-3 18,-21 Z"/>
+      <path d="M112,276 q3,15 15,18 q-12,3 -15,18 q-3,-15 -15,-18 q12,-3 15,-18 Z"/>
+    </g>
+    <g font-family="'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" fill="#fff">
+      <text x="470" y="204" font-size="118" font-weight="800" letter-spacing="-2">K-pop Mods</text>
+      <text x="476" y="292" font-size="42" font-weight="500" fill="#f3d3ec">Unofficial, for The Sims 4</text>
+    </g>
+  </g>
+</svg>

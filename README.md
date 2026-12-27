@@ -1,8 +1,22 @@
-# K-pop Fandom for The Sims 4
+<p align="center"><img src="docs/logo.png" alt="K-pop Mods, unofficial, for The Sims 4" width="760"></p>
 
-Unofficial fan-made mod. It contains no music, photos or logos, and is not affiliated with EA or any artist or label.
+# K-pop mods for The Sims 4
 
-## Install
+Two separate mods that work alone or together:
+- **K-pop Fandom**: pick a favourite group and bias, stream, fan chant, collect photocards. Described below.
+- **[K-pop Stars](stars/README.md)**: create 470 stars from 76 groups as Sims, each with a cartoon portrait.
+
+Unofficial and fan-made. They contain no music, photos or artist logos, and are not affiliated with EA or any artist or label.
+
+## Screenshots
+These show the portrait gallery that comes with K-pop Stars (`stars/portraits.html`). The same portraits are used in the
+mod's menus. In-game screenshots will follow once the mods have been tried in the game.
+
+![Cartoon portraits of BTS, BLACKPINK, Stray Kids and aespa](docs/groups.png)
+
+![The searchable portrait gallery](docs/gallery.png)
+
+## Install K-pop Fandom
 1. Quit the game.
 2. Copy the folder `dist/KpopFandom` into `Documents/Electronic Arts/The Sims 4/Mods`. Do not nest it deeper.
 3. In the game: Game Options > Other > turn on **Enable Custom Content and Mods** and **Script Mods Allowed**, then restart.
@@ -20,9 +34,6 @@ Run the build again after a big game patch too.
 
 ## Troubleshooting
 Errors go to `Mods/KpopFandom/KpopFandom_log.txt`. To uninstall, delete `Mods/KpopFandom`.
-
-## Second mod: K-pop Stars
-`stars/` holds a separate mod that creates the stars as Sims. See `stars/README.md`.
 
 ## Status
 Both mods pass their automated checks but have not yet been tried in the running game. Back up your saves first.
