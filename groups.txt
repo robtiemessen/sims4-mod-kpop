@@ -1,0 +1,86 @@
+# Name | Fandom | Members (comma separated; leave empty for soloists or to skip bias picking)
+# Edit freely, then run: python3 build.py
+# Keep a group's Name unchanged: saved Sims remember their favourite by it.
+BTS | ARMY | RM, Jin, SUGA, j-hope, Jimin, V, Jung Kook
+BLACKPINK | BLINK | Jisoo, Jennie, Rosé, Lisa
+TWICE | ONCE | Nayeon, Jeongyeon, Momo, Sana, Jihyo, Mina, Dahyun, Chaeyoung, Tzuyu
+Stray Kids | STAY | Bang Chan, Lee Know, Changbin, Hyunjin, Han, Felix, Seungmin, I.N
+SEVENTEEN | CARAT | S.Coups, Jeonghan, Joshua, Jun, Hoshi, Wonwoo, Woozi, The8, Mingyu, DK, Seungkwan, Vernon, Dino
+EXO | EXO-L | Xiumin, Suho, Lay, Baekhyun, Chen, Chanyeol, D.O., Kai, Sehun
+TOMORROW X TOGETHER | MOA | Soobin, Yeonjun, Beomgyu, Taehyun, Huening Kai
+ENHYPEN | ENGENE | Jungwon, Jay, Jake, Sunghoon, Sunoo, Ni-ki
+ATEEZ | ATINY | Hongjoong, Seonghwa, Yunho, Yeosang, San, Mingi, Wooyoung, Jongho
+NCT 127 | NCTzen | Johnny, Taeyong, Yuta, Doyoung, Jaehyun, Jungwoo, Haechan
+NCT DREAM | NCTzen | Renjun, Jeno, Haechan, Jaemin, Chenle, Jisung
+WayV | WayZenNi | Kun, Ten, Xiaojun, Hendery, YangYang
+NCT WISH | NCTzen | Sion, Riku, Yushi, Jaehee, Ryo, Sakuya
+aespa | MY | Karina, Giselle, Winter, Ningning
+Red Velvet | ReVeluv | Irene, Seulgi, Wendy, Joy, Yeri
+ITZY | MIDZY | Yeji, Lia, Ryujin, Chaeryeong, Yuna
+IVE | DIVE | Yujin, Gaeul, Rei, Wonyoung, Liz, Leeseo
+LE SSERAFIM | FEARNOT | Sakura, Kim Chaewon, Huh Yunjin, Kazuha, Hong Eunchae
+NewJeans | Bunnies | Minji, Hanni, Haerin, Hyein
+i-dle | NEVERLAND | Miyeon, Minnie, Soyeon, Yuqi, Shuhua
+NMIXX | NSWER | Lily, Haewon, Sullyoon, Bae, Jiwoo, Kyujin
+BABYMONSTER | MONSTIEZ | Ruka, Pharita, Asa, Ahyeon, Rami, Rora, Chiquita
+ILLIT | GLLIT | Yunah, Minju, Moka, Wonhee, Iroha
+KISS OF LIFE | KISSY | Julie, Natty, Belle, Haneul
+STAYC | SWITH | Sumin, Sieun, Isa, Seeun, Yoon, J
+KATSEYE | EYEKONS |
+MEOVV | |
+Kep1er | Kep1ian |
+tripleS | WAV |
+fromis_9 | flover |
+RIIZE | BRIIZE | Shotaro, Eunseok, Sungchan, Wonbin, Sohee, Anton
+ZEROBASEONE | ZEROSE |
+BOYNEXTDOOR | ONEDOOR | Sungho, Riwoo, Jaehyun, Taesan, Leehan, Woonhak
+TWS | 42 | Shinyu, Dohoon, Youngjae, Hanjin, Jihoon, Kyungmin
+TREASURE | Treasure Maker |
+THE BOYZ | THE B |
+MONSTA X | MONBEBE | Shownu, Minhyuk, Kihyun, Hyungwon, Joohoney, I.M
+GOT7 | IGOT7 | Jay B, Mark, Jackson, Jinyoung, Youngjae, BamBam, Yugyeom
+DAY6 | My Day | Sungjin, Young K, Wonpil, Dowoon
+Xdinary Heroes | Villains | Jungsu, Gaon, O.de, Jun Han, Jooyeon
+P1Harmony | P1ece | Keeho, Theo, Jiung, Intak, Soul, Jongseob
+PLAVE | PLLI | Yejun, Noah, Bamby, Eunho, Hamin
+CORTIS | COER | Martin, James, Juhoon, Seonghyeon, Keonho
+Hearts2Hearts | Hatchu | Carmen, Jiwoo, Yuha, Stella, Juun, A-na, Ian, Ye-on
+KiiiKiii | TiiiKiii | Jiyu, Leesol, Sui, Haum, Kya
+ALLDAY PROJECT | | Annie, Tarzzan, Bailey, Woochan, Youngseo
+ALPHA DRIVE ONE | |
+MAMAMOO | MooMoo | Solar, Moonbyul, Wheein, Hwasa
+Girls' Generation | SONE | Taeyeon, Sunny, Tiffany, Hyoyeon, Yuri, Sooyoung, Yoona, Seohyun
+SHINee | SHINee World | Onew, Key, Minho, Taemin
+SUPER JUNIOR | E.L.F. | Leeteuk, Heechul, Yesung, Shindong, Eunhyuk, Donghae, Siwon, Ryeowook, Kyuhyun
+BIGBANG | V.I.P | G-Dragon, Taeyang, Daesung
+2NE1 | BLACKJACK | CL, Bom, Dara, Minzy
+TVXQ! | Cassiopeia | U-Know, Max
+2PM | HOTTEST | Jun. K, Nichkhun, Taecyeon, Wooyoung, Junho, Chansung
+INFINITE | INSPIRIT |
+HIGHLIGHT | LIGHT | Doojoon, Yoseob, Gikwang, Dongwoon
+BTOB | MELODY |
+ASTRO | AROHA |
+Wonder Girls | Wonderful |
+KARA | KAMILIA |
+Apink | PANDA |
+EXID | LEGGO |
+SISTAR | STAR1 |
+MISS A | Say A |
+T-ARA | QUEEN'S |
+AOA | ELVIS |
+GFRIEND | BUDDY | Sowon, Yerin, Eunha, Yuju, SinB, Umji
+OH MY GIRL | MIRACLE |
+LOONA | Orbit |
+I.O.I | |
+Wanna One | Wannable |
+IZ*ONE | WIZ*ONE |
+iKON | iKONIC |
+WINNER | INNER CIRCLE |
+IU | UAENA |
+PSY | |
+BoA | Jumping BoA |
+G-DRAGON (solo) | FAM |
+Sunmi | Miya-ne |
+HyunA | A-ing |
+CHUNG HA | Byulharang |
+ZICO | |

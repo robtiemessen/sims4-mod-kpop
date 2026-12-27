@@ -1,0 +1,84 @@
+# Group | hue 0-359 | f or m | Name=styleCOLOUR[+t][+skin], ...
+# Styles, women: ls straight, lb straight+bangs, lw wavy, lc classic waves, lp swept bangs, ms medium parted,
+#   mb medium wavy bangs, bo bob, px pixie, pt ponytail, pg pigtails
+# Styles, men: mc curly, mp parted, ml medium long, mw long wavy, bm messy bangs, sn neat, ss sleek, df flip,
+#   cr crew cut, sp spiky, py ponytail, bz buzz cut
+# Colours: K black D dark brown B brown L light brown Y blonde P platinum R red A auburn O orange H pink V purple U blue T turquoise G gray
+# +t = always a teen Sim (under 18, or adulthood not confirmed). +1..+4 = deeper skin tone. m: or f: before a name overrides the group.
+# @Name/Group = the same person as in another group, created only once.
+BTS | 270 | m | RM=crK+1, Jin=bmD, SUGA=mlK, j-hope=mpK, Jimin=mpY, V=mwK, Jung Kook=mpK
+BLACKPINK | 335 | f | Jisoo=lsK, Jennie=lwD, Rosé=lsY, Lisa=lbK
+TWICE | 20 | f | Nayeon=lwB, Jeongyeon=boY, Momo=lbK, Sana=lwO, Jihyo=lcD, Mina=lsK, Dahyun=msP, Chaeyoung=boK, Tzuyu=lsD
+Stray Kids | 0 | m | Bang Chan=mcK, Lee Know=bmB, Changbin=mcK, Hyunjin=mwK, Han=bmD, Felix=mwY, Seungmin=snB, I.N=mpK
+SEVENTEEN | 200 | m | S.Coups=crK, Jeonghan=mlD, Joshua=mpB, Jun=mpK, Hoshi=bmY, Wonwoo=bmK, Woozi=bmP, The8=mlK, Mingyu=snK+1, DK=mpD, Seungkwan=bmL, Vernon=mcB, Dino=ssK
+EXO | 45 | m | Xiumin=bmL, Suho=ssK, Lay=mpK, Baekhyun=bmY, Chen=snD, Chanyeol=mcK, D.O.=bzK, Kai=mpD+1, Sehun=ssD
+TOMORROW X TOGETHER | 190 | m | Soobin=bmK, Yeonjun=mlU, Beomgyu=mwB, Taehyun=mpR, Huening Kai=mcD
+ENHYPEN | 15 | m | Jungwon=bmK, Jay=ssK, Jake=mpB, Sunghoon=mpK, Sunoo=bmO, Ni-ki=mlK
+ATEEZ | 30 | m | Hongjoong=mlP, Seonghwa=mlK, Yunho=bmD, Yeosang=mpY, San=ssK, Mingi=crR, Wooyoung=mwK, Jongho=snB
+NCT 127 | 90 | m | Johnny=mlD, Taeyong=spH, Yuta=mwK, Doyoung=bmK, Jaehyun=mpD, Jungwoo=bmY, Haechan=mcB+1
+NCT DREAM | 100 | m | Renjun=bmL, Jeno=mpK, @Haechan/NCT 127, Jaemin=mpH, Chenle=bmY, Jisung=mpU
+WayV | 130 | m | Kun=ssK, Ten=mlK, Xiaojun=mpD, Hendery=mpK, YangYang=bmO
+NCT WISH | 80 | m | Sion=bmK, Riku=mpD, Yushi=bmB, Jaehee=mpK, Ryo=bmL, Sakuya=mcD
+aespa | 260 | f | Karina=lsK, Giselle=lsD, Winter=boY, Ningning=lwK
+Red Velvet | 350 | f | Irene=lsK, Seulgi=lbD, Wendy=msL, Joy=lwK, Yeri=lwV
+ITZY | 310 | f | Yeji=lsK, Lia=lwB, Ryujin=boU, Chaeryeong=lpR, Yuna=lbK
+IVE | 340 | f | Yujin=msK, Gaeul=msD, Rei=pgL, Wonyoung=lcD, Liz=lwY, Leeseo=lsK
+LE SSERAFIM | 220 | f | Sakura=lbH, Kim Chaewon=boK, Huh Yunjin=lwR, Kazuha=lsK, Hong Eunchae=lbD
+NewJeans | 210 | f | Minji=lsK, Hanni=lbK, Haerin=lbD, Hyein=lsD
+i-dle | 285 | f | Miyeon=lcD, Minnie=lbK, Soyeon=ptY, Yuqi=msB, Shuhua=lsK
+NMIXX | 170 | f | Lily=lwB, Haewon=lsK, Sullyoon=lsB, Bae=lwH, Jiwoo=lbK, Kyujin=ptK
+BABYMONSTER | 355 | f | Ruka=lsK, Pharita=lsD, Asa=lbK, Ahyeon=lsD, Rami=lwB, Rora=lsK, Chiquita=lwK+t
+ILLIT | 325 | f | Yunah=lwD, Minju=lbK, Moka=lbL, Wonhee=msK, Iroha=lpD
+KISS OF LIFE | 5 | f | Julie=lwL+1, Natty=lsK+1, Belle=lwD, Haneul=lbK
+STAYC | 300 | f | Sumin=lsK, Sieun=lwB, Isa=lsY, Seeun=lwD, Yoon=ptH, J=boK
+KATSEYE | 245 | f | Sophia=lsK+1, Daniela=lwL+1, Lara=lwK+2, Manon=lwD+3, Megan=lbR, Yoonchae=lsK
+MEOVV | 50 | f | Sooin=lsK, Gawon=lsD, Anna=lbL, Narin=lwK, Ella=lwL+t
+Kep1er | 275 | f | Yujin=lwK, Xiaoting=lsD, Chaehyun=lwB, Dayeon=lbK, Hikaru=boY, Huening Bahiyyih=lwL
+tripleS | 235 | f | SeoYeon=lsK, HyeRin=lwD, JiWoo=lsB, ChaeYeon=lwK, YooYeon=lsD, SooMin=lbK, NaKyoung=lwB, YuBin=lbD, Kaede=msK, DaHyun=lsL, Kotone=lwR, YeonJi=lbB, Nien=lwK, SoHyun=boK, Xinyu=lcD, Mayu=lbY, Lynn=msB, JooBin=lbK+t, HaYeon=pgD, ShiOn=lwL, ChaeWon=lsK, Sullin=lwD, SeoAh=lbB+t, JiYeon=lsB
+fromis_9 | 195 | f | Hayoung=lsK, Jiwon=boB, Chaeyoung=lwD, Nagyung=lcB, Jiheon=lbK
+RIIZE | 25 | m | Shotaro=bmD, Eunseok=mpK, Sungchan=mpB, Wonbin=mwK, Sohee=bmK, Anton=mcK
+ZEROBASEONE | 230 | m | Sung Hanbin=bmK, Kim Jiwoong=mpK, Seok Matthew=mcB, Kim Taerae=bmD, Park Gunwook=ssK
+BOYNEXTDOOR | 40 | m | Sungho=bmK, Riwoo=mlD, Jaehyun=mpB, Taesan=mwK, Leehan=mpK, Woonhak=mcD
+TWS | 205 | m | Shinyu=mpK, Dohoon=mpD, Youngjae=bmB, Hanjin=bmK, Jihoon=snD, Kyungmin=bmL
+TREASURE | 215 | m | Choi Hyunsuk=mlK, Jihoon=mpD, Yoshi=mlR, Junkyu=bmL, Jaehyuk=mpK, Asahi=bmP, Doyoung=bmD, Haruto=mpK, Jeongwoo=mcB+1, Junghwan=snK
+THE BOYZ | 330 | m | Sangyeon=ssK, Jacob=bmB, Younghoon=mpK, Hyunjae=mpD, Juyeon=mlK, Kevin=bmO, Q=mpY, Sunwoo=mcK, Eric=bmL
+MONSTA X | 10 | m | Shownu=crK+1, Minhyuk=bmP, Kihyun=bmH, Hyungwon=mpD, Joohoney=mcK, I.M=mlK
+GOT7 | 120 | m | Jay B=mlK, Mark=mpR, Jackson=ssK, Jinyoung=snK, Youngjae=bmD, BamBam=mpU, Yugyeom=mlD
+DAY6 | 160 | m | Sungjin=snK, Young K=mpL, Wonpil=bmD, Dowoon=mcK
+Xdinary Heroes | 290 | m | Jungsu=mpK, Gaon=mlR, O.de=bmK, Jun Han=mwP, Jooyeon=mwK
+P1Harmony | 60 | m | Keeho=mlK, Theo=mpK, Jiung=mpD, Intak=ssR, Soul=mlY, Jongseob=bmL
+PLAVE | 185 | m | Yejun=bmU, Noah=mlY, Bamby=bmH, Eunho=mpP, Hamin=mlK
+CORTIS | 110 | m | Martin=mwK, James=mlD, Juhoon=bmK, Seonghyeon=bmD+t, Keonho=mcK+t
+Hearts2Hearts | 345 | f | Carmen=lsK+1, Jiwoo=lwD, Yuha=lsK, Stella=lwB, Juun=msK+t, A-na=lsD+t, Ian=lbK+t, Ye-on=pgD+t
+KiiiKiii | 70 | f | Jiyu=lsK, Leesol=lbD, Sui=lwB, Haum=msK, Kya=lbL+t
+ALLDAY PROJECT | 0 | f | Annie=lsK, m:Tarzzan=mlK, Bailey=lwD, m:Woochan=crK, Youngseo=lbY
+ALPHA DRIVE ONE | 225 | m | Rio=mlK, Junseo=mpK, Arno=mpL, Geonwoo=bmD, Sangwon=mpK, Xinlong=mlB, Anxin=bmK, Sanghyeon=bmB
+MAMAMOO | 140 | f | Solar=lwY, Moonbyul=msU, Wheein=boD, Hwasa=lwK+1
+Girls' Generation | 320 | f | Taeyeon=lsY, Sunny=boL, Tiffany=lcB, Hyoyeon=lwY, Yuri=lsK+1, Sooyoung=lsD, Yoona=lwD, Seohyun=lsK
+SHINee | 175 | m | Onew=bmL, Key=ssY, Minho=mpK, Taemin=mwK
+SUPER JUNIOR | 230 | m | Leeteuk=snL, Heechul=mlK, Yesung=mpK, Shindong=crK, Eunhyuk=spY, Donghae=mpD, Siwon=ssK, Ryeowook=bmB, Kyuhyun=snD
+BIGBANG | 50 | m | G-Dragon=mlO, Taeyang=crK+1, Daesung=mpY
+2NE1 | 305 | f | CL=lsY+1, Bom=lwR, Dara=ptK, Minzy=boK
+TVXQ! | 355 | m | U-Know=crK, Max=ssD
+2PM | 215 | m | Jun. K=mpD, Nichkhun=snB, Taecyeon=crK+1, Wooyoung=mpK, Junho=snK, Chansung=crD
+INFINITE | 40 | m | Sungkyu=mpL, Dongwoo=mlK, Woohyun=snK, Sungyeol=bmD, L=mpK, Sungjong=bmB
+HIGHLIGHT | 210 | m | Doojoon=crK, Yoseob=bmL, Gikwang=mpK, Dongwoon=ssD
+BTOB | 220 | m | Eunkwang=snD, Minhyuk=mpY, Changsub=bmK, Hyunsik=ssK, Peniel=bzK, Sungjae=mpD
+ASTRO | 280 | m | MJ=bmO, Jinjin=mcD, Cha Eunwoo=mpK, Yoon Sanha=bmL
+Wonder Girls | 15 | f | Yubin=lsK+1, Yeeun=lwD, Sunmi=lsD, Hyerim=msB
+KARA | 330 | f | Gyuri=lcD, Seungyeon=msB, Nicole=boK, Jiyoung=lwK, Youngji=lbL
+Apink | 340 | f | Chorong=lsK, Bomi=ptB, Eunji=msD, Namjoo=boK, Hayoung=lwB
+EXID | 180 | f | Solji=lwY, LE=boR, Hani=lsK, Hyelin=lwH, Jeonghwa=lsD
+SISTAR | 35 | f | Hyolyn=lwL+2, Bora=lsK+1, Soyou=lwD+1, Dasom=lwB
+miss A | 295 | f | Fei=lsK, Jia=lwR, Min=boK, Suzy=lwD
+T-ARA | 55 | f | Qri=lcD, Eunjung=pxK, Hyomin=lwH, Jiyeon=lbK
+AOA | 325 | f | Hyejeong=lsD, Seolhyun=lwK, Chanmi=boB
+GFRIEND | 205 | f | Sowon=lsK, Yerin=lwB, Eunha=boD, Yuju=lwK, SinB=lsD, Umji=msL
+OH MY GIRL | 165 | f | Hyojung=lwB, Mimi=lsY+1, Seunghee=msD, YooA=lwL, Yubin=boK, Arin=lbD
+LOONA | 240 | f | HeeJin=lsK, HyunJin=lwD, HaSeul=boB, YeoJin=lbD, ViVi=msH, Kim Lip=lsY, JinSoul=lwK, Choerry=lwV, Yves=lsD, Chuu=lbL, Go Won=lwY, Olivia Hye=lsK
+I.O.I | 345 | f | Nayoung=lsK, Chungha=lwK, Sejeong=msD, Chaeyeon=lsD, Kyulkyung=lcD, Sohye=boB, Yeonjung=lwB, Yoojung=lbL, Mina=lwK, Doyeon=lsD, Somi=lwY
+Wanna One | 185 | m | Kang Daniel=mpH, Park Jihoon=bmD, Lee Daehwi=bmL, Kim Jaehwan=snK, Ong Seongwu=mpK, Park Woojin=mpR, Lai Kuanlin=snD, Yoon Jisung=bmO, Hwang Minhyun=mpK, Bae Jinyoung=bmK, Ha Sungwoon=mpB
+IZ*ONE | 315 | f | Kwon Eunbi=lwD, @Sakura/LE SSERAFIM, Kang Hyewon=lsK, Choi Yena=ptY, Lee Chaeyeon=lsD, @Kim Chaewon/LE SSERAFIM, Kim Minju=lwK, Yabuki Nako=pgB, Honda Hitomi=boD, Jo Yuri=msK, @Yujin/IVE, @Wonyoung/IVE
+iKON | 5 | m | Jay=mpD, Song=mpR, Bobby=crK+1, DK=mlK, Ju-ne=ssK, Chan=bmD
+WINNER | 205 | m | Yoon=mlL, Jinu=bmK, Hoony=ssK, Mino=bzK
+Soloists | 265 | f | IU=msK, m:PSY=ssK, BoA=lsB, @Sunmi/Wonder Girls, HyunA=lwO, @Chungha/I.O.I, @Hwasa/MAMAMOO, @Taeyeon/Girls' Generation, @Somi/I.O.I, m:ZICO=crY, m:Rain=snK+1, @G-Dragon/BIGBANG, @Taemin/SHINee
