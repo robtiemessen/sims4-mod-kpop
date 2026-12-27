@@ -1,5 +1,4 @@
-#!/usr/bin/env python3
-"""Builds dist/KpopFandom from groups.txt and src/.
+"""Shared by both mods: reads the installed game, writes .package files and compiles .ts4script files.
 
 Templates (layout, animations, icons) are read from your installed copy of The Sims 4,
 and scripts are compiled with the Python 3.7 library that ships inside the game.
@@ -8,10 +7,6 @@ import ctypes, os, re, shutil, struct, subprocess, sys, tempfile, zipfile, zlib
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 
-VERSION = '1.0.0'
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, 'src')
-DIST = os.path.join(HERE, 'dist', 'KpopFandom')
 GAME = os.environ.get('SIMS4_APP', '/Applications/EA Games/The Sims 4.app') + '/Contents/'
 SIM = GAME + 'Data/Simulation/'
 
@@ -203,56 +198,9 @@ class SimData:
 
 # ---------------------------------------------------------------- mod content
 
+SELF_TEMPLATE, CATEGORY_TEMPLATE, SIM_OBJECT = 375850, 308259, 14965
 ICON = 0x2F7D0004                # icon type used in tuning XML
 SIMDATA_ICON = 0x00B2D882        # the same icon as the game's SimData refers to it
-STAN_ICON = (ICON, 0, 0x39F20A4FE9B6A03A)          # S-Pop preference
-MOOD = dict(Angry=14632, Confident=14634, Energized=14636, Happy=14640, Inspired=14641, Playful=14642)
-# key: (title, description, mood, weight, sim minutes, icon)
-BUFFS = {
-    'new_fan': ('Welcome to the Fandom', 'New group, new personality. The rabbit hole of variety shows awaits.', 'Inspired', 1, 240, 0xEC067B178C250F01),
-    'streaming': ('Streaming Party', 'Every play counts, and this Sim is counting every play.', 'Happy', 1, 240, 0x362FCEA1198B4533),
-    'fanchant': ('Fan Chant Perfected', 'Every name, in order, on beat. Flawless.', 'Energized', 1, 240, 0x23ECFD38BD861B1C),
-    'photocards': ('Photocard Bliss', 'Sleeved, sorted and utterly priceless.', 'Happy', 1, 240, 0xEC067B178C250F01),
-    'gush': ('Talking About My Bias', 'Anyone who asks gets the full presentation. Anyone who does not ask also gets it.', 'Happy', 1, 180, 0x3789D4F3CE00CB49),
-    'same_fandom': ('Found a Fellow Fan', 'Instant friendship, just add lightstick.', 'Happy', 2, 360, 0x7748542CB7918868),
-    'debate': ('Friendly Fandom Debate', 'Agreeing to disagree, with charts and sales figures.', 'Playful', 1, 180, 0x23ECFD38BD861B1C),
-    'fan_war': ('Fan War!', 'They said WHAT about the last album?', 'Angry', 2, 240, 0xF8A6AE1E4640A94E),
-    'comeback': ('Comeback Season', 'Teasers! Concept photos! A title track! Sleep can wait.', 'Energized', 2, 480, 0x7748542CB7918868),
-    'stan_pride': ('Certified Stan', 'Being this dedicated takes real talent.', 'Confident', 1, 240, 0xEC067B178C250F01),
-}
-# class: (tuning name, menu text)
-SELF = {
-    'KpopPickGroup': 'Pick Favourite Group...',
-    'KpopPickBias': 'Pick Bias...',
-    'KpopStream': 'Stream the Latest Comeback',
-    'KpopFanChant': 'Practise Fan Chant',
-    'KpopPhotocards': 'Admire Photocards',
-    'KpopLeave': 'Leave the Fandom',
-}
-# class: (menu text, template interaction, autonomous)
-SOCIAL = {
-    'KpopGush': ('Gush About Bias', 27903, True),
-    'KpopDebate': ('Debate Best K-pop Group', 27903, True),
-    'KpopAsk': ('Ask About Favourite K-pop Group', 27903, False),
-}
-SELF_TEMPLATE, TRAIT_TEMPLATE, HIDDEN_TEMPLATE, BUFF_TEMPLATE = 375850, 9604, 102448, 12570
-SIM_OBJECT, FRIENDLY_MIXERS = 14965, 24508
-
-
-def read_groups():
-    groups = []
-    with open(os.path.join(HERE, 'groups.txt'), encoding='utf-8') as f:
-        for number, line in enumerate(f, 1):
-            line = line.strip()
-            if not line or line.startswith('#'):
-                continue
-            parts = [p.strip() for p in line.split('|')]
-            if len(parts) != 3 or not parts[0]:
-                sys.exit('groups.txt line %d: expected "Name | Fandom | Members"' % number)
-            groups.append(dict(name=parts[0], fandom=parts[1],
-                               members=[m.strip() for m in parts[2].split(',') if m.strip()]))
-    groups.sort(key=lambda g: g['name'].lower())
-    return groups
 
 
 def child(parent, name): return next((e for e in parent if e.get('n') == name), None)
@@ -277,7 +225,9 @@ def icon_text(key): return '%08x:%08x:%016x' % key
 
 
 class Mod:
-    def __init__(self, templates, simdata, used, prefix='KpopFandom', module='kpop_fandom'):
+    """Collects the resources and text of one mod."""
+
+    def __init__(self, templates, simdata, used, prefix, module):
         self.prefix, self.module = prefix, module
         self.templates, self.simdata, self.used = templates, simdata, used
         self.resources, self.strings, self.ids = {}, {}, set()
@@ -313,51 +263,11 @@ class Mod:
         group, data = self.simdata[instance]
         return group, SimData(data)
 
-    def buff(self, key):
-        title, description, mood, weight, minutes, icon = BUFFS[key]
-        root, (group, data) = self.copy('buff', BUFF_TEMPLATE), self.data(BUFF_TEMPLATE)
-        name, desc, key3 = self.text(title), self.text(description), (ICON, 0, icon)
-        put(root, 'T', 'buff_name', '0x%08X' % name)
-        put(root, 'T', 'buff_description', '0x%08X' % desc)
-        put(root, 'T', 'icon', icon_text(key3))
-        put(root, 'T', 'mood_type', MOOD[mood])
-        put(root, 'T', 'mood_weight', weight)
-        root.insert(0, ET.fromstring(
-            '<V t="enabled" n="_temporary_commodity_info"><U n="enabled"><L n="categories"><E>%s_Buffs</E></L>'
-            '<T n="max_duration">%d</T></U></V>' % (mood, minutes)))
-        for column, value in dict(buff_name=name, buff_description=desc, icon=(SIMDATA_ICON, 0, icon),
-                                  mood_type=MOOD[mood], mood_weight=weight).items():
-            data.set(column, value)
-        return self.add('buff', T_BUFF, 'Buff_' + key, root, (group, data))
-
-    def stan_trait(self):
-        root, (group, data) = self.copy('trait', TRAIT_TEMPLATE), self.data(TRAIT_TEMPLATE)
-        drop(root, 'actor_mixers', 'bb_filter_tags', 'buff_replacements', 'buffs', 'super_affordances', 'whim_set')
-        name = self.text('K-pop Stan')
-        desc = self.text('These Sims live from comeback to comeback. Fan activities also make them Confident, '
-                         'but they are quicker to start a fan war when somebody insults their group.')
-        for field in ('display_name', 'display_name_gender_neutral'):
-            put(root, 'T', field, '0x%08X' % name)
-        put(root, 'T', 'trait_description', '0x%08X' % desc)
-        put(root, 'T', 'icon', icon_text(STAN_ICON))
-        data.set('display_name', name)
-        data.set('trait_description', desc)
-        data.set('icon', (SIMDATA_ICON, 0, STAN_ICON[2]))
-        if 'display_name_gender_neutral' in data.columns:
-            data.set('display_name_gender_neutral', name)
-        return self.add('trait', T_TRAIT, 'Trait_Stan', root, (group, data))
-
-    def hidden_trait(self, name, label):
-        root, (group, data) = self.copy('trait', HIDDEN_TEMPLATE), self.data(HIDDEN_TEMPLATE)
-        drop(root, 'genders')
-        key = self.text(label)
-        for field in ('display_name', 'display_name_gender_neutral'):
-            put(root, 'T', field, '0x%08X' % key)
-            if field in data.columns:
-                data.set(field, key)
-        put(root, 'T', 'icon', icon_text(STAN_ICON))
-        data.set('icon', (SIMDATA_ICON, 0, STAN_ICON[2]))
-        return self.add('trait', T_TRAIT, 'Trait_' + name, root, (group, data))
+    def category(self, label):
+        root = self.copy('pie_menu_category', CATEGORY_TEMPLATE)
+        drop(root, '_parent')
+        put(root, 'T', '_display_name', '0x%08X' % self.text(label))
+        return self.add('pie_menu_category', T_CATEGORY, 'Category', root)
 
     def self_interaction(self, cls, label, category):
         root = self.copy('interaction', SELF_TEMPLATE)
@@ -369,42 +279,26 @@ class Mod:
         put(root, 'T', 'allow_autonomous', 'False')
         return self.add('interaction', T_INTERACTION, cls, root)
 
-    def social(self, cls, label, template, autonomous):
-        root = self.copy('interaction', template)
-        root.set('c', cls)
-        root.set('m', self.module + '.interactions')
-        drop(root, 'display_name_overrides')
-        put(root, 'T', 'display_name', '0x%08X' % self.text(label))
-        put(root, 'T', 'allow_autonomous', autonomous)
-        tests = child(root, 'test_globals')
-        # the template is locked to the Music Lover trait; our Python test replaces that
-        locks = [t for t in tests if t.get('t') == 'trait']
-        if len(locks) != 1:
-            raise ValueError('Template %d changed: expected one trait test' % template)
-        tests.remove(locks[0])
-        return self.add('interaction', T_INTERACTION, cls, root)
 
-
-def slug(name): return re.sub(r'\W+', '_', name).strip('_')
-
-
-def load_templates():
-    wanted = {('buff', BUFF_TEMPLATE), ('trait', TRAIT_TEMPLATE), ('trait', HIDDEN_TEMPLATE),
-              ('interaction', SELF_TEMPLATE), ('pie_menu_category', 308259)}
-    wanted |= {('interaction', t) for _, t, _ in SOCIAL.values()}
+def load_templates(kinds, simdata_ids=()):
+    """kinds: extra (kind, ID) templates, next to the menu category and self interaction every mod needs."""
+    wanted = {('interaction', SELF_TEMPLATE), ('pie_menu_category', CATEGORY_TEMPLATE)} | set(kinds)
     with open(SIM + 'SimulationDeltaBuild0.package', 'rb') as f:
         package = f.read()
     simdata, combined = {}, None
     for entry in read_index(package):
         if entry[0] == T_COMBINED:
             combined = read_resource(package, entry)
-        elif entry[0] == T_SIMDATA and entry[2] in (BUFF_TEMPLATE, TRAIT_TEMPLATE, HIDDEN_TEMPLATE):
+        elif entry[0] == T_SIMDATA and entry[2] in simdata_ids:
             simdata[entry[2]] = entry[1], read_resource(package, entry)
     templates, used = CombinedTuning(combined).find(wanted)
     missing = wanted - set(templates)
-    if missing or len(simdata) != 3:
+    if missing or len(simdata) != len(simdata_ids):
         sys.exit('This game version no longer has the templates: %s' % (missing or 'SimData'))
     return templates, simdata, used
+
+
+def slug(name): return re.sub(r'\W+', '_', name).strip('_')
 
 
 # ---------------------------------------------------------------- scripts
@@ -435,15 +329,20 @@ def game_python(script, *args, home):
     subprocess.run([sys.executable, '-E', os.path.abspath(__file__), '--py37', script, *args], env=env, check=True)
 
 
-def build_scripts(target, data_source, src=SRC, name='kpop_fandom'):
+def unpack_library(home):
+    """Python's standard library from the game, so the game's Python can start on its own."""
+    with zipfile.ZipFile(SIM + 'Gameplay/base.zip') as z:
+        for n in z.namelist():
+            if n.startswith('lib/') and not n.endswith('/'):
+                out = os.path.join(home, 'lib/python3.7', os.path.relpath(n, 'lib'))
+                os.makedirs(os.path.dirname(out), exist_ok=True)
+                with open(out, 'wb') as f:
+                    f.write(z.read(n))
+
+
+def build_scripts(target, data_source, src, name):
     with tempfile.TemporaryDirectory() as tmp:
-        with zipfile.ZipFile(SIM + 'Gameplay/base.zip') as z:
-            for n in z.namelist():
-                if n.startswith('lib/') and not n.endswith('/'):
-                    out = os.path.join(tmp, 'home/lib/python3.7', os.path.relpath(n, 'lib'))
-                    os.makedirs(os.path.dirname(out), exist_ok=True)
-                    with open(out, 'wb') as f:
-                        f.write(z.read(n))
+        unpack_library(os.path.join(tmp, 'home'))
         compiler, generated = os.path.join(tmp, 'compiler.py'), os.path.join(tmp, 'data.py')
         with open(compiler, 'w') as f:
             f.write(COMPILER)
@@ -463,39 +362,5 @@ def build_scripts(target, data_source, src=SRC, name='kpop_fandom'):
                 z.write(os.path.join(tmp, module + 'c'), name + '/' + module + 'c')
 
 
-def main():
-    groups = read_groups()
-    mod = Mod(*load_templates())
-    category = mod.copy('pie_menu_category', 308259)
-    drop(category, '_parent')
-    put(category, 'T', '_display_name', '0x%08X' % mod.text('K-pop'))
-    category_id = mod.add('pie_menu_category', T_CATEGORY, 'Category', category)
-
-    buffs = {k: mod.buff(k) for k in BUFFS}
-    stan = mod.stan_trait()
-    for g in groups:
-        g['trait'] = mod.hidden_trait('Group_' + slug(g['name']), g['name'] + ' Fan')
-    biases = [mod.hidden_trait('Bias_%02d' % i, 'K-pop Bias %d' % (i + 1))
-              for i in range(max(20, max(len(g['members']) for g in groups)))]
-    selves = [mod.self_interaction(c, label, category_id) for c, label in SELF.items()]
-    socials = [mod.social(c, *spec) for c, spec in SOCIAL.items()]
-
-    mod.add_strings()
-
-    values = dict(VERSION=VERSION, GROUPS=groups, BIAS_TRAITS=biases, STAN_TRAIT=stan, BUFFS=buffs,
-                  SELF_INTERACTIONS=selves, SOCIAL_INTERACTIONS=socials, SIM_OBJECT=SIM_OBJECT,
-                  FRIENDLY_MIXERS=FRIENDLY_MIXERS, PICKER_ICON=(ICON, STAN_ICON[2], 0),
-                  COMEBACK_HOURS=24, COMEBACK_CHANCE=0.35)
-    data_source = '"""Generated by build.py."""\n' + ''.join('%s = %r\n' % kv for kv in values.items())
-
-    os.makedirs(DIST, exist_ok=True)
-    write_package(os.path.join(DIST, 'KpopFandom.package'), mod.resources)
-    build_scripts(os.path.join(DIST, 'KpopFandom.ts4script'), data_source)
-    print('Built %s: %d artists, %d resources' % (DIST, len(groups), len(mod.resources)))
-
-
-if __name__ == '__main__':
-    if sys.argv[1:2] == ['--py37']:
-        run_game_python(sys.argv[2:])
-    else:
-        main()
+if __name__ == '__main__' and sys.argv[1:2] == ['--py37']:
+    run_game_python(sys.argv[2:])
